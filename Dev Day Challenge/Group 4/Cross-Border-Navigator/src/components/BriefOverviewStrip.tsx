@@ -2,6 +2,8 @@ import { Sparkles, Loader2, AlertCircle } from 'lucide-react';
 import { cleanAuthorityName } from '../lib/launchBrief';
 import { LaunchBrief, SourceRef } from '../lib/types';
 import { SourceTag } from './SourceTag';
+import { FormattedAdvisorText } from './FormattedAdvisorText';
+import { BTN_PRIMARY_EMERALD } from './uiButton';
 
 interface BriefOverviewStripProps {
   brief: LaunchBrief;
@@ -9,6 +11,7 @@ interface BriefOverviewStripProps {
   aiModel: string | null;
   aiLoading: boolean;
   aiError: string | null;
+  isOnline: boolean;
   onGenerateAiSummary: () => void;
   onInspectSource: (source: SourceRef) => void;
 }
@@ -19,6 +22,7 @@ export function BriefOverviewStrip({
   aiModel,
   aiLoading,
   aiError,
+  isOnline,
   onGenerateAiSummary,
   onInspectSource,
 }: BriefOverviewStripProps) {
@@ -28,9 +32,9 @@ export function BriefOverviewStrip({
   return (
     <div className="space-y-6">
       {/* 4-Column Executive Metric Strip */}
-      <div className="bg-white border border-slate-200 rounded-xl grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 print-break-inside-avoid">
+      <div className="bg-slate-200 border border-slate-200 rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px print-break-inside-avoid">
         {/* Corporate Income Tax */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-medium text-slate-500">Corporate Income Tax</p>
             <div className="flex items-baseline gap-2 font-mono tabular-nums">
@@ -54,7 +58,7 @@ export function BriefOverviewStrip({
         </div>
 
         {/* Standard VAT */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-medium text-slate-500">Standard VAT / Sales Tax</p>
             <div className="flex items-baseline gap-2 font-mono tabular-nums">
@@ -75,7 +79,7 @@ export function BriefOverviewStrip({
         </div>
 
         {/* Official Language */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-medium text-slate-500">Official Business Language</p>
             <p className="text-base font-semibold text-slate-900 leading-snug">
@@ -91,7 +95,7 @@ export function BriefOverviewStrip({
         </div>
 
         {/* Regional Blocs */}
-        <div className="p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
           <div className="space-y-1">
             <p className="text-xs font-medium text-slate-500">Regional Bloc Corridor</p>
             <p className="text-base font-semibold text-slate-900 leading-snug">
@@ -109,7 +113,7 @@ export function BriefOverviewStrip({
       </div>
 
       {/* Plain-Language Executive Summary */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 print-break-inside-avoid">
+      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 print-break-inside-avoid">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
@@ -123,15 +127,22 @@ export function BriefOverviewStrip({
           <button
             type="button"
             onClick={onGenerateAiSummary}
-            disabled={aiLoading}
-            className="no-print h-9 px-3.5 inline-flex items-center gap-2 text-xs font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+            disabled={aiLoading || !isOnline}
+            title={!isOnline ? 'AI brief generation requires connectivity' : undefined}
+            className={`${BTN_PRIMARY_EMERALD} no-print w-full sm:w-auto`}
           >
             {aiLoading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
             ) : (
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             )}
-            <span>{aiSummary ? 'Regenerate AI Brief' : 'Generate AI Plain-Language Brief'}</span>
+            <span>
+              {!isOnline
+                ? 'AI Brief Unavailable Offline'
+                : aiSummary
+                  ? 'Regenerate AI Brief'
+                  : 'Generate AI Plain-Language Brief'}
+            </span>
           </button>
         </div>
 
@@ -153,11 +164,7 @@ export function BriefOverviewStrip({
 
           {aiSummary ? (
             <div className="space-y-3">
-              {aiSummary.split(/\n\n+/).map((para, idx) => (
-                <p key={idx} className="text-slate-800">
-                  {para}
-                </p>
-              ))}
+              <FormattedAdvisorText text={aiSummary} />
               {aiModel && (
                 <p className="text-xs text-slate-500 font-mono">
                   Synthesized by {aiModel} · Grounded in {home.fileName} & {target.fileName}

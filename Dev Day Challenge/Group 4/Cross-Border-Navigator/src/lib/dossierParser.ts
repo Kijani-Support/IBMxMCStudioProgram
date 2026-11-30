@@ -127,21 +127,22 @@ export function parseDossierMarkdown(rawMarkdown: string, fileName: string): Cou
     }
 
     if (currentSection === 'Header') {
-      if (/^Author:/i.test(trimmed)) {
+      const headerClean = stripMarkdownFormatting(trimmed.replace(/^>\s*/, ''));
+      if (/^Author:/i.test(headerClean)) {
         metadataLine = {
-          value: trimmed,
+          value: headerClean,
           source: makeSource(cleanFileName, 'Header', lineNum, trimmed),
         };
-        const updMatch = trimmed.match(/Updated:\s*([0-9-]+)/i);
+        const updMatch = headerClean.match(/Updated:\s*([0-9-]+)/i);
         if (updMatch) {
           updatedDate = {
             value: updMatch[1],
             source: makeSource(cleanFileName, 'Header', lineNum, trimmed),
           };
         }
-      } else if (/^Citation key:/i.test(trimmed)) {
+      } else if (/^Citation key:/i.test(headerClean)) {
         citationKey = {
-          value: trimmed.replace(/^Citation key:\s*/i, ''),
+          value: headerClean.replace(/^Citation key:\s*/i, ''),
           source: makeSource(cleanFileName, 'Header', lineNum, trimmed),
         };
       }

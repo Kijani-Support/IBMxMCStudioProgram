@@ -1,5 +1,8 @@
 import { ArrowLeftRight, FolderUp, RefreshCw } from 'lucide-react';
 import { CountryDossier, SECTORS, SectorName } from '../lib/types';
+import { CountryDropdown } from './CountryDropdown';
+import { PWAInstallButton } from './PWAControls';
+import { BTN_SECONDARY, BTN_SOFT_EMERALD } from './uiButton';
 
 interface RouteControlBarProps {
   dossiers: CountryDossier[];
@@ -31,70 +34,46 @@ export function RouteControlBar({
   return (
     <section
       aria-label="Route and sector configuration"
-      className="no-print bg-white border border-slate-200 rounded-xl p-5 md:p-6 space-y-5"
+      className="no-print bg-white border border-slate-200 rounded-xl p-4 sm:p-5 md:p-6 space-y-4 sm:space-y-5 overflow-visible"
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-3 items-end flex-1 max-w-2xl">
-          <div>
-            <label
-              htmlFor="home-country-select"
-              className="block text-xs font-medium text-slate-600 mb-1.5"
-            >
-              Home country (operating base)
-            </label>
-            <select
-              id="home-country-select"
-              value={homeId}
-              onChange={(e) => onHomeChange(e.target.value)}
-              className="w-full h-11 px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700"
-            >
-              {dossiers.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.countryName} ({d.fileName})
-                </option>
-              ))}
-            </select>
-          </div>
+          <CountryDropdown
+            id="home-country-select"
+            label="Home country (operating base)"
+            value={homeId}
+            dossiers={dossiers}
+            onChange={onHomeChange}
+            accent="home"
+          />
 
           <button
             type="button"
             onClick={onSwapCountries}
             aria-label="Swap home and target countries"
             title="Swap home and target countries"
-            className="h-11 px-3 inline-flex items-center justify-center gap-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+            className="h-10 sm:h-11 px-3 inline-flex items-center justify-center gap-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
           >
             <ArrowLeftRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="sm:hidden text-xs font-medium">Swap home &amp; target</span>
+            <span className="sm:hidden">Swap home &amp; target</span>
           </button>
 
-          <div>
-            <label
-              htmlFor="target-country-select"
-              className="block text-xs font-medium text-slate-600 mb-1.5"
-            >
-              Target country (expansion market)
-            </label>
-            <select
-              id="target-country-select"
-              value={targetId}
-              onChange={(e) => onTargetChange(e.target.value)}
-              className="w-full h-11 px-3 bg-slate-50 border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700"
-            >
-              {dossiers.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.countryName} ({d.fileName})
-                </option>
-              ))}
-            </select>
-          </div>
+          <CountryDropdown
+            id="target-country-select"
+            label="Target country (expansion market)"
+            value={targetId}
+            dossiers={dossiers}
+            onChange={onTargetChange}
+            accent="target"
+          />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={onRefreshDisk}
             disabled={isRefreshing}
-            className="h-10 px-3.5 inline-flex items-center gap-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+            className={`${BTN_SECONDARY} w-full sm:w-auto`}
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -106,11 +85,13 @@ export function RouteControlBar({
           <button
             type="button"
             onClick={onOpenImport}
-            className="h-10 px-3.5 inline-flex items-center gap-2 text-xs font-medium text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus:ring-emerald-700"
+            className={`${BTN_SOFT_EMERALD} w-full sm:w-auto`}
           >
             <FolderUp className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Load .md Dossiers</span>
           </button>
+
+          <PWAInstallButton className="col-span-2 sm:col-span-1 w-full sm:w-auto" />
         </div>
       </div>
 
@@ -127,7 +108,7 @@ export function RouteControlBar({
         <div
           role="tablist"
           aria-label="Startup sector"
-          className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-lg"
+          className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-lg overflow-x-auto sm:flex-wrap"
         >
           {SECTORS.map((item) => {
             const active = item === sector;
@@ -138,7 +119,7 @@ export function RouteControlBar({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSectorChange(item)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
+                className={`min-h-[36px] sm:min-h-[32px] px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                   active
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
