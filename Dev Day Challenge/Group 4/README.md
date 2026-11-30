@@ -12,7 +12,7 @@
 
 ---
 
-![Cross-Border Navigator Live Web App Preview](docs/app-preview.png)
+![Cross-Border Navigator Live Web App Preview](Cross-Border-Navigator/docs/app-preview.png)
 
 > Live workspace at [https://cross-border-navigator-one.vercel.app/](https://cross-border-navigator-one.vercel.app/) showing the Tanzania → Zambia Agritech Launch Brief, side-by-side corporate tax/VAT deltas, language and regional bloc coverage, grounded plain-language founder briefing, and floating Ask AI Advisor launcher.
 
