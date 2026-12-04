@@ -2,7 +2,7 @@
 
 > **"Franchir la frontière, vérifier d'abord" / "Cross the border, verify first."**
 
-**Team:** Christopher Damian Munene, Mark Lekayia — Group 1, IBM x MC Studio Dev Day.
+**Team:** Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com) — Group 1, IBM x MC Studio Dev Day.
 
 > **Disclaimer:** Planning reference only — not legal, tax, or financial advice. Verify every figure, regulator, and tax rate directly with the relevant national or regional authority before acting.
 

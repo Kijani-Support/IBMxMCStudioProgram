@@ -1,7 +1,7 @@
 """Passerelle (EN: "Gateway") — Offline Single-File HTML Dashboard Generator.
 
 Tagline: "Franchir la frontière, vérifier d'abord" / "Cross the border, verify first."
-Team: Christopher Damian Munene, Mark Lekayia. Group 1, IBM x MC Studio Dev Day.
+Team: Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com). Group 1, IBM x MC Studio Dev Day.
 
 Purpose:
     Generate ONE self-contained, 100% offline ``dashboard.html`` directly from

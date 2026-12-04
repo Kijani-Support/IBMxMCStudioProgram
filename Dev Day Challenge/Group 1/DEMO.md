@@ -1,6 +1,6 @@
 # Passerelle — Live Demo Script (Cameroon -> Gabon · Fintech)
 
-> *Franchir la frontière, vérifier d'abord. / Cross the border, verify first.* — Christopher Damian Munene, Mark Lekayia (Group 1, IBM x MC Studio Dev Day)
+> *Franchir la frontière, vérifier d'abord. / Cross the border, verify first.* — Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com) — Group 1, IBM x MC Studio Dev Day
 
 > **Disclaimer:** Planning reference only — not legal, tax, or financial advice. Verify every figure and authority directly before acting.
 

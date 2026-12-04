@@ -1,6 +1,6 @@
 # Passerelle — Note de lancement transfrontalier: Cameroon -> Gabon
 
-*Franchir la frontière, vérifier d'abord.* — Christopher Damian Munene, Mark Lekayia (Group 1, IBM x MC Studio Dev Day)
+*Franchir la frontière, vérifier d'abord.* — Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com) — Group 1, IBM x MC Studio Dev Day
 
 > **Disclaimer / Avertissement:** Référence de planification uniquement — ce document ne constitue pas un conseil juridique, fiscal ou financier. Vérifiez chaque élément auprès des autorités compétentes avant d'agir.
 

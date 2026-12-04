@@ -1,7 +1,7 @@
 """Passerelle (EN: "Gateway") — Bilingual Markdown Brief Renderer (EN / FR).
 
 Tagline: "Franchir la frontière, vérifier d'abord" / "Cross the border, verify first."
-Team: Christopher Damian Munene, Mark Lekayia. Group 1, IBM x MC Studio Dev Day.
+Team: Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com). Group 1, IBM x MC Studio Dev Day.
 
 Purpose:
     Transform ``facts.json`` into a structured, sourced, plain-language Markdown launch

@@ -1,7 +1,7 @@
 """Passerelle (EN: "Gateway") — Validation Registry & Broken-File Tests.
 
 Tagline: "Franchir la frontière, vérifier d'abord" / "Cross the border, verify first."
-Team: Christopher Damian Munene, Mark Lekayia. Group 1, IBM x MC Studio Dev Day.
+Team: Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com). Group 1, IBM x MC Studio Dev Day.
 
 Purpose:
     Verify the lean validation registry (V01–V03 collapsed with affected_count 54,

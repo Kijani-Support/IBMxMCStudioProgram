@@ -1,7 +1,7 @@
 """Passerelle (EN: "Gateway") — Facts Builder & Confidence Scorer.
 
 Tagline: "Franchir la frontière, vérifier d'abord" / "Cross the border, verify first."
-Team: Christopher Damian Munene, Mark Lekayia. Group 1, IBM x MC Studio Dev Day.
+Team: Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com). Group 1, IBM x MC Studio Dev Day.
 
 Purpose:
     Assemble ``facts.json`` from parsed dossiers, bloc intersections, home-vs-target
@@ -408,7 +408,7 @@ def build_facts(
             "tool": "Passerelle",
             "tagline_en": "Cross the border, verify first.",
             "tagline_fr": "Franchir la frontière, vérifier d'abord.",
-            "team": "Christopher Damian Munene, Mark Lekayia (Group 1, IBM x MC Studio Dev Day)",
+            "team": "Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com) — Group 1, IBM x MC Studio Dev Day",
             "disclaimer_en": (
                 "Planning reference only — not legal, tax, or financial advice. "
                 "Verify every figure and authority directly before acting."

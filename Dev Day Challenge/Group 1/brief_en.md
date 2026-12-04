@@ -1,6 +1,6 @@
 # Passerelle — Cross-Border Launch Brief: Cameroon -> Gabon
 
-*Cross the border, verify first.* — Christopher Damian Munene, Mark Lekayia (Group 1, IBM x MC Studio Dev Day)
+*Cross the border, verify first.* — Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com) — Group 1, IBM x MC Studio Dev Day
 
 > **Disclaimer / Avertissement:** Planning reference only — not legal, tax, or financial advice. Verify every figure and authority with the relevant regulator before acting.
 

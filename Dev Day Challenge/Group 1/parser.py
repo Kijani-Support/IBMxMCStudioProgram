@@ -1,7 +1,7 @@
 """Passerelle (EN: "Gateway") — Template-Driven Dossier Parser & Corpus Profiler.
 
 Tagline: "Franchir la frontière, vérifier d'abord" / "Cross the border, verify first."
-Team: Christopher Damian Munene, Mark Lekayia. Group 1, IBM x MC Studio Dev Day.
+Team: Christopher Damian Munene, Mark Lekayia (lekayiamark@gmail.com). Group 1, IBM x MC Studio Dev Day.
 
 Purpose:
     Load country regulatory dossiers from ``africa-regulatory/``, align them against
